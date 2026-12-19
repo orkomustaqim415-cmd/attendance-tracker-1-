@@ -2,54 +2,74 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF6EE" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>RU English 4.1H — Course Attendance Tracker</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            paper: '#FAF6EE',
-            card: '#FFFDF8',
-            ink: '#2C2925',
-            muted: '#6B645B',
-            line: '#E2D9C8',
-            sage: { DEFAULT: '#4C8458', soft: '#E7F3E9', border: '#B9D6BE', col: '#EDF4EC' },
-            coral: { DEFAULT: '#C45B56', soft: '#FCEBE9', border: '#E8BCB8' },
-            slatewarm: { DEFAULT: '#7A746C', soft: '#EFECE7', border: '#D4CEC5' },
-            dusty: { DEFAULT: '#5D8298', soft: '#EBF2F6', border: '#BDD1DE' },
-            lavender: { DEFAULT: '#816B91', soft: '#F3EFF6', border: '#D3C5DD' },
-            peach: { DEFAULT: '#B9785C', soft: '#FAF0EA', border: '#E6C6B6' },
-            terracotta: { DEFAULT: '#C87D64', soft: '#F8ECE6', border: '#E3BFA9' }
-          },
-          fontFamily: {
-            serif: ['Fraunces', 'Georgia', 'serif'],
-            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
-            hand: ['Caveat', 'cursive']
-          },
-          boxShadow: {
-            paper: '0 2px 10px -2px rgba(44, 41, 37, 0.06), 0 1px 3px rgba(44, 41, 37, 0.04)',
-            paperHover: '0 8px 22px -6px rgba(44, 41, 37, 0.10), 0 2px 6px rgba(44, 41, 37, 0.05)'
-          }
-        }
-      }
-    };
-  </script>
+  <link rel="stylesheet" href="./assets/fonts.css" />
+  <link rel="stylesheet" href="./assets/styles.css" />
   <style>
+    :root {
+      --sat: env(safe-area-inset-top, 0px);
+      --sar: env(safe-area-inset-right, 0px);
+      --sab: env(safe-area-inset-bottom, 0px);
+      --sal: env(safe-area-inset-left, 0px);
+    }
+
+    html, body {
+      overflow-x: clip;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
     /* Subtle hand-crafted paper grain texture */
     body {
       background-color: #FAF6EE;
       color: #2C2925;
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       background-image:
         radial-gradient(rgba(139, 123, 101, 0.06) 1px, transparent 0),
         radial-gradient(rgba(139, 123, 101, 0.04) 1px, transparent 0);
       background-size: 26px 26px;
       background-position: 0 0, 13px 13px;
+      padding-left: var(--sal);
+      padding-right: var(--sar);
+    }
+
+    .safe-header {
+      padding-top: var(--sat);
+    }
+
+    .safe-bottom-nav {
+      padding-bottom: var(--sab);
+    }
+
+    .safe-footer {
+      padding-bottom: calc(5.75rem + var(--sab));
+    }
+
+    @media (min-width: 1024px) {
+      .safe-footer {
+        padding-bottom: calc(2rem + var(--sab));
+      }
+    }
+
+    .safe-modal-backdrop {
+      padding:
+        max(1rem, var(--sat))
+        max(1rem, var(--sar))
+        max(1rem, var(--sab))
+        max(1rem, var(--sal));
+    }
+
+    .safe-toast {
+      bottom: calc(5.25rem + var(--sab));
+    }
+
+    @media (min-width: 1024px) {
+      .safe-toast {
+        bottom: calc(1.5rem + var(--sab));
+      }
     }
 
     .stationery-card {
@@ -84,6 +104,17 @@
       box-shadow: 0 2px 6px rgba(44, 41, 37, 0.06);
     }
 
+    .mobile-tab-btn {
+      transition: color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .mobile-tab-btn.active {
+      color: #2C2925;
+      background-color: #FFFDF8;
+      border-color: #D6C9B4;
+      box-shadow: 0 1px 4px rgba(44, 41, 37, 0.08);
+    }
+
     /* Custom subtle scrollbars */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #F3EDE2; border-radius: 99px; }
@@ -100,91 +131,91 @@
 </head>
 <body class="min-h-screen antialiased selection:bg-terracotta/20 selection:text-ink">
 
-  <!-- Demo Mode Banner (hidden unless sample data is loaded) -->
-  <div id="demoBanner" class="hidden bg-[#F6E6D9] border-b border-[#DFC0A8] text-ink px-4 py-2.5 text-sm">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2">
-        <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-terracotta text-white text-xs font-bold">i</span>
-        <span class="font-medium">Viewing Sample Demo Data — Reset to start tracking your real semester.</span>
+  <!-- Top Stationery Header (with safe-area-inset-top) -->
+  <header class="sticky top-0 z-30 safe-header bg-[#FAF6EE]/95 backdrop-blur-md border-b border-line">
+    <!-- Demo Mode Banner (hidden unless sample data is loaded) -->
+    <div id="demoBanner" class="hidden bg-[#F6E6D9] border-b border-[#DFC0A8] text-ink px-4 py-2 text-xs sm:text-sm">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-terracotta text-white text-xs font-bold shrink-0">i</span>
+          <span class="font-medium">Viewing Sample Demo Data — Reset to start tracking your real semester.</span>
+        </div>
+        <button onclick="clearDemoData()" class="min-h-[44px] px-3.5 py-2 rounded-xl bg-white border border-[#D4B197] text-xs font-semibold text-ink hover:bg-[#FFF9F4] transition shrink-0">
+          Clear Demo Data
+        </button>
       </div>
-      <button onclick="clearDemoData()" class="px-3 py-1 rounded-lg bg-white border border-[#D4B197] text-xs font-semibold text-ink hover:bg-[#FFF9F4] transition">
-        Clear Demo Data
-      </button>
     </div>
-  </div>
 
-  <!-- Top Stationery Header -->
-  <header class="sticky top-0 z-30 bg-[#FAF6EE]/95 backdrop-blur-md border-b border-line">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
         <!-- Brand / Academic Title -->
-        <div class="flex items-center justify-between gap-3">
-          <div class="flex items-center gap-3">
+        <div class="flex items-center justify-between gap-2.5 min-w-0">
+          <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
             <!-- Hand-drawn Open Book & Quill Emblem -->
-            <div class="w-11 h-11 rounded-2xl bg-card border border-line flex items-center justify-center shadow-paper shrink-0">
-              <svg viewBox="0 0 36 36" class="w-7 h-7" fill="none" stroke="#2C2925" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-card border border-line flex items-center justify-center shadow-paper shrink-0">
+              <svg viewBox="0 0 36 36" class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="#2C2925" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M5 10.5C8.5 9.2 13.5 9.5 18 12C22.5 9.5 27.5 9.2 31 10.5V26.5C27.5 25.2 22.5 25.5 18 28C13.5 25.5 8.5 25.2 5 26.5V10.5Z" fill="#FAF0EA" />
                 <path d="M18 12V28" />
                 <path d="M8.5 14.5H14.5M8.5 18H14M21.5 14.5H27.5M22 18H27.5" stroke="#8C7B68" stroke-width="1.3" />
                 <path d="M25.5 5.5C23 7.5 21 10.5 20.5 13.5C23.5 13 26.5 11 28.5 8.5C29.3 7.5 29 6 28 5.2C27.2 4.6 26.2 4.9 25.5 5.5Z" fill="#E7F3E9" stroke="#4C8458" />
               </svg>
             </div>
-            <div>
-              <div class="flex items-center gap-2 flex-wrap">
-                <h1 class="font-serif text-lg sm:text-xl font-semibold tracking-tight text-ink leading-tight">
-                  University of Rajshahi <span class="text-muted font-normal">|</span> Department of English
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                <h1 class="font-serif text-base sm:text-xl font-semibold tracking-tight text-ink leading-tight break-words">
+                  University of Rajshahi <span class="text-muted font-normal">|</span> Dept. of English
                 </h1>
-                <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-terracotta/15 text-terracotta border border-terracotta/25">4.1H</span>
+                <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-terracotta/15 text-terracotta border border-terracotta/25 shrink-0">4.1H</span>
               </div>
-              <p class="text-xs sm:text-sm text-muted">
-                B.A. Honours 4th Year, 1st Semester (2026) <span class="font-hand text-base text-terracotta ml-1">· Attendance Planner</span>
+              <p class="text-[11px] sm:text-sm text-muted truncate">
+                B.A. Honours 4th Year, 1st Sem (2026) <span class="font-hand text-sm sm:text-base text-terracotta ml-1">· Attendance</span>
               </p>
             </div>
           </div>
 
-          <!-- Mobile Quick Actions -->
-          <div class="flex lg:hidden items-center gap-1.5">
-            <button onclick="openAttendanceModal()" class="p-2.5 rounded-xl bg-ink text-card hover:bg-ink/90 transition shadow-sm" title="Log Attendance">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          <!-- Mobile Quick Actions (>=44px touch targets) -->
+          <div class="flex lg:hidden items-center gap-1.5 shrink-0">
+            <button onclick="openAttendanceModal()" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-ink text-card hover:bg-ink/90 transition shadow-sm" title="Log Attendance" aria-label="Log Attendance">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
             </button>
-            <button onclick="openDataModal()" class="p-2.5 rounded-xl bg-card border border-line text-ink hover:bg-paper transition" title="Data & Backup">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+            <button onclick="openDataModal()" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-card border border-line text-ink hover:bg-paper transition" title="Data & Backup" aria-label="Data & Backup">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
             </button>
           </div>
         </div>
 
         <!-- Desktop Action Buttons -->
         <div class="hidden lg:flex items-center gap-2.5">
-          <button onclick="openAttendanceModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-ink text-card text-sm font-medium hover:bg-[#3F3B35] transition shadow-paper">
+          <button onclick="openAttendanceModal()" class="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-ink text-card text-sm font-medium hover:bg-[#3F3B35] transition shadow-paper">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
             Log Attendance
           </button>
-          <button onclick="openDataModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-card border border-line text-sm font-medium text-ink hover:border-[#C9BBA4] transition">
+          <button onclick="openDataModal()" class="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-card border border-line text-sm font-medium text-ink hover:border-[#C9BBA4] transition">
             <svg class="w-4 h-4 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Data & Demo
+            Data & Backup
           </button>
         </div>
       </div>
 
-      <!-- 5-Tab Stationery Navigation -->
-      <nav class="mt-3 flex items-center gap-1.5 overflow-x-auto pb-0.5 -mx-1 px-1" aria-label="Main Navigation">
-        <button data-tab="dashboard" onclick="switchTab('dashboard')" class="tab-btn active shrink-0 px-3.5 py-2 rounded-xl border border-transparent text-sm font-medium text-muted hover:text-ink flex items-center gap-2">
+      <!-- Desktop 5-Tab Stationery Navigation -->
+      <nav class="hidden lg:flex mt-3 items-center gap-1.5 overflow-x-auto pb-0.5 -mx-1 px-1" aria-label="Main Navigation">
+        <button data-tab="dashboard" onclick="switchTab('dashboard')" class="tab-btn active shrink-0 min-h-[44px] px-3.5 py-2 rounded-xl border border-transparent text-sm font-medium text-muted hover:text-ink flex items-center gap-2">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
           Dashboard
         </button>
-        <button data-tab="courses" onclick="switchTab('courses')" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl border border-transparent text-sm font-medium text-muted hover:text-ink flex items-center gap-2">
+        <button data-tab="courses" onclick="switchTab('courses')" class="tab-btn shrink-0 min-h-[44px] px-3.5 py-2 rounded-xl border border-transparent text-sm font-medium text-muted hover:text-ink flex items-center gap-2">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
           My Courses
         </button>
-        <button data-tab="routine" onclick="switchTab('routine')" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl border border-transparent text-sm font-medium text-muted hover:text-ink flex items-center gap-2">
+        <button data-tab="routine" onclick="switchTab('routine')" class="tab-btn shrink-0 min-h-[44px] px-3.5 py-2 rounded-xl border border-transparent text-sm font-medium text-muted hover:text-ink flex items-center gap-2">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
           Weekly Routine
         </button>
-        <button data-tab="history" onclick="switchTab('history')" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl border border-transparent text-sm font-medium text-muted hover:text-ink flex items-center gap-2">
+        <button data-tab="history" onclick="switchTab('history')" class="tab-btn shrink-0 min-h-[44px] px-3.5 py-2 rounded-xl border border-transparent text-sm font-medium text-muted hover:text-ink flex items-center gap-2">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
           Attendance History
         </button>
-        <button data-tab="statistics" onclick="switchTab('statistics')" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl border border-transparent text-sm font-medium text-muted hover:text-ink flex items-center gap-2">
+        <button data-tab="statistics" onclick="switchTab('statistics')" class="tab-btn shrink-0 min-h-[44px] px-3.5 py-2 rounded-xl border border-transparent text-sm font-medium text-muted hover:text-ink flex items-center gap-2">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
           Statistics
         </button>
@@ -193,89 +224,131 @@
   </header>
 
   <!-- Main Content Container -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-8">
     <div id="appView"></div>
   </main>
 
   <!-- Subtle Botanical Footer -->
-  <footer class="max-w-7xl mx-auto px-4 sm:px-6 py-8 mt-4 border-t border-line/70 text-center text-xs text-muted">
+  <footer class="safe-footer max-w-7xl mx-auto px-4 sm:px-6 pt-8 mt-4 border-t border-line/70 text-center text-xs text-muted">
     <p class="font-serif text-sm text-ink/80">University of Rajshahi · Department of English · 4.1H Attendance Planner</p>
-    <p class="mt-1">All attendance records are saved locally in your browser. Export a JSON backup anytime from <button onclick="openDataModal()" class="underline hover:text-ink">Data & Demo</button>.</p>
+    <p class="mt-1">All attendance records are saved locally on your device. Export or copy a JSON backup anytime from <button onclick="openDataModal()" class="underline hover:text-ink py-1 px-1">Data & Backup</button>.</p>
   </footer>
 
+  <!-- Mobile Fixed Bottom Navigation Bar (safe-area-inset-bottom) -->
+  <nav id="mobileBottomNav" class="lg:hidden fixed bottom-0 inset-x-0 z-30 safe-bottom-nav bg-[#FAF6EE]/95 backdrop-blur-md border-t border-line shadow-[0_-2px_12px_rgba(44,41,37,0.06)]" aria-label="Mobile Navigation">
+    <div class="grid grid-cols-5 gap-1 px-2 py-1.5 max-w-xl mx-auto">
+      <button data-tab="dashboard" onclick="switchTab('dashboard')" class="mobile-tab-btn active min-h-[52px] rounded-xl border border-transparent flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-muted">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
+        <span>Home</span>
+      </button>
+      <button data-tab="courses" onclick="switchTab('courses')" class="mobile-tab-btn min-h-[52px] rounded-xl border border-transparent flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-muted">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+        <span>Courses</span>
+      </button>
+      <button data-tab="routine" onclick="switchTab('routine')" class="mobile-tab-btn min-h-[52px] rounded-xl border border-transparent flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-muted">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>Routine</span>
+      </button>
+      <button data-tab="history" onclick="switchTab('history')" class="mobile-tab-btn min-h-[52px] rounded-xl border border-transparent flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-muted">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+        <span>History</span>
+      </button>
+      <button data-tab="statistics" onclick="switchTab('statistics')" class="mobile-tab-btn min-h-[52px] rounded-xl border border-transparent flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-muted">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span>Stats</span>
+      </button>
+    </div>
+  </nav>
+
   <!-- Attendance Marking Modal -->
-  <div id="attendanceModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/40 backdrop-blur-[2px]">
-    <div class="bg-card border-[1.5px] border-line rounded-2xl shadow-xl w-full max-w-xl max-h-[92vh] overflow-y-auto">
-      <div class="sticky top-0 bg-card/95 backdrop-blur border-b border-line px-5 py-4 flex items-center justify-between rounded-t-2xl z-10">
-        <div>
-          <h2 id="modalTitle" class="font-serif text-lg font-semibold text-ink">Mark Attendance</h2>
+  <div id="attendanceModal" class="safe-modal-backdrop fixed inset-0 z-50 hidden items-center justify-center bg-ink/40 backdrop-blur-[2px]">
+    <div class="bg-card border-[1.5px] border-line rounded-2xl shadow-xl w-full max-w-xl max-h-[88vh] overflow-y-auto">
+      <div class="sticky top-0 bg-card/95 backdrop-blur border-b border-line px-5 py-3.5 flex items-center justify-between rounded-t-2xl z-10">
+        <div class="min-w-0 pr-2">
+          <h2 id="modalTitle" class="font-serif text-lg font-semibold text-ink truncate">Mark Attendance</h2>
           <p id="modalSubtitle" class="text-xs text-muted mt-0.5">Record attendance independently for each teacher</p>
         </div>
-        <button onclick="closeAttendanceModal()" class="p-2 rounded-xl text-muted hover:text-ink hover:bg-paper transition" aria-label="Close">
+        <button onclick="closeAttendanceModal()" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-muted hover:text-ink hover:bg-paper transition shrink-0" aria-label="Close">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
         </button>
       </div>
-      <div id="modalBody" class="p-5 space-y-5"></div>
-      <div class="sticky bottom-0 bg-card/95 backdrop-blur border-t border-line px-5 py-3.5 flex items-center justify-end gap-2.5 rounded-b-2xl">
-        <button onclick="closeAttendanceModal()" class="px-4 py-2 rounded-xl border border-line text-sm font-medium text-muted hover:text-ink hover:bg-paper transition">Cancel</button>
-        <button onclick="saveAttendanceModal()" class="px-5 py-2 rounded-xl bg-ink text-card text-sm font-semibold hover:bg-[#3F3B35] transition shadow-sm">Save Attendance</button>
+      <div id="modalBody" class="p-4 sm:p-5 space-y-4 sm:space-y-5"></div>
+      <div class="sticky bottom-0 bg-card/95 backdrop-blur border-t border-line px-5 py-3 flex items-center justify-end gap-2.5 rounded-b-2xl">
+        <button onclick="closeAttendanceModal()" class="min-h-[44px] px-4 py-2 rounded-xl border border-line text-sm font-medium text-muted hover:text-ink hover:bg-paper transition">Cancel</button>
+        <button onclick="saveAttendanceModal()" class="min-h-[44px] px-5 py-2 rounded-xl bg-ink text-card text-sm font-semibold hover:bg-[#3F3B35] transition shadow-sm">Save Attendance</button>
       </div>
     </div>
   </div>
 
   <!-- Data Management & Demo Modal -->
-  <div id="dataModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/40 backdrop-blur-[2px]">
-    <div class="bg-card border-[1.5px] border-line rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
-      <div class="border-b border-line px-5 py-4 flex items-center justify-between">
+  <div id="dataModal" class="safe-modal-backdrop fixed inset-0 z-50 hidden items-center justify-center bg-ink/40 backdrop-blur-[2px]">
+    <div class="bg-card border-[1.5px] border-line rounded-2xl shadow-xl w-full max-w-lg max-h-[88vh] overflow-y-auto">
+      <div class="sticky top-0 bg-card/95 backdrop-blur border-b border-line px-5 py-3.5 flex items-center justify-between z-10">
         <div>
           <h2 class="font-serif text-lg font-semibold text-ink">Data & Backup</h2>
-          <p class="text-xs text-muted">Manage local records, backups, or demo mode</p>
+          <p class="text-xs text-muted">Local JSON backups, copy/paste restore & demo mode</p>
         </div>
-        <button onclick="closeDataModal()" class="p-2 rounded-xl text-muted hover:text-ink hover:bg-paper transition">
+        <button onclick="closeDataModal()" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-muted hover:text-ink hover:bg-paper transition shrink-0" aria-label="Close">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
         </button>
       </div>
-      <div class="p-5 space-y-3.5">
+      <div class="p-4 sm:p-5 space-y-3.5">
         <div class="p-3.5 rounded-xl bg-paper border border-line flex items-center justify-between gap-3">
-          <div>
+          <div class="min-w-0">
             <p class="text-sm font-semibold text-ink">Load Sample Demo Data</p>
-            <p class="text-xs text-muted">Try all charts, averages & filters with realistic demo entries</p>
+            <p class="text-xs text-muted">Try all charts, averages & filters with sample entries</p>
           </div>
-          <button onclick="loadSampleData()" class="shrink-0 px-3.5 py-1.5 rounded-lg bg-terracotta text-white text-xs font-semibold hover:opacity-90 transition">Load Demo</button>
+          <button onclick="loadSampleData()" class="shrink-0 min-h-[44px] px-4 py-2 rounded-xl bg-terracotta text-white text-xs font-semibold hover:opacity-90 transition">Load Demo</button>
         </div>
 
-        <div class="p-3.5 rounded-xl bg-paper border border-line flex items-center justify-between gap-3">
-          <div>
-            <p class="text-sm font-semibold text-ink">Export Backup (JSON)</p>
-            <p class="text-xs text-muted">Download all your attendance records to your device</p>
+        <div class="p-3.5 rounded-xl bg-paper border border-line space-y-3">
+          <div class="flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="text-sm font-semibold text-ink">File Backup (JSON)</p>
+              <p class="text-xs text-muted">Download or restore a `.json` backup file</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="exportData()" class="min-h-[44px] px-3.5 py-2 rounded-xl bg-card border border-line text-xs font-semibold text-ink hover:bg-white transition">Export</button>
+              <label class="min-h-[44px] px-3.5 py-2 rounded-xl bg-card border border-line text-xs font-semibold text-ink hover:bg-white transition cursor-pointer inline-flex items-center justify-center">
+                Import
+                <input type="file" id="importFileInput" accept=".json,application/json,text/plain" class="hidden" onchange="importData(event)" />
+              </label>
+            </div>
           </div>
-          <button onclick="exportData()" class="shrink-0 px-3.5 py-1.5 rounded-lg bg-card border border-line text-xs font-semibold text-ink hover:bg-white transition">Export</button>
         </div>
 
-        <div class="p-3.5 rounded-xl bg-paper border border-line flex items-center justify-between gap-3">
+        <!-- Copy / Paste JSON Fallback (WebView-safe) -->
+        <div class="p-3.5 rounded-xl bg-paper border border-line space-y-2.5">
           <div>
-            <p class="text-sm font-semibold text-ink">Import Backup (JSON)</p>
-            <p class="text-xs text-muted">Restore previously exported attendance records</p>
+            <p class="text-sm font-semibold text-ink">Copy / Paste JSON Backup</p>
+            <p class="text-xs text-muted">Works offline in Android WebView even if file downloads are restricted</p>
           </div>
-          <label class="shrink-0 px-3.5 py-1.5 rounded-lg bg-card border border-line text-xs font-semibold text-ink hover:bg-white transition cursor-pointer">
-            Import
-            <input type="file" id="importFileInput" accept=".json" class="hidden" onchange="importData(event)" />
-          </label>
+          <textarea id="backupJsonTextarea" rows="4" spellcheck="false"
+            placeholder="Tap 'Copy Backup JSON' to generate & copy your records, or paste a saved JSON backup here to restore..."
+            class="w-full p-3 rounded-xl bg-card border border-line text-xs font-mono text-ink focus:outline-none focus:border-terracotta resize-y"></textarea>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="copyBackupJSON()" class="min-h-[44px] px-3 py-2 rounded-xl bg-card border border-line text-xs font-semibold text-ink hover:bg-white transition">
+              Copy Backup JSON
+            </button>
+            <button type="button" onclick="restoreBackupJSON()" class="min-h-[44px] px-3 py-2 rounded-xl bg-ink text-card text-xs font-semibold hover:bg-[#3F3B35] transition">
+              Restore Pasted JSON
+            </button>
+          </div>
         </div>
 
         <div class="p-3.5 rounded-xl bg-coral-soft/60 border border-coral-border">
           <div class="flex items-center justify-between gap-3">
-            <div>
+            <div class="min-w-0">
               <p class="text-sm font-semibold text-coral">Reset All Records</p>
               <p class="text-xs text-muted">Permanently clear all stored attendance entries</p>
             </div>
-            <button id="resetStep1Btn" onclick="showResetConfirm()" class="shrink-0 px-3.5 py-1.5 rounded-lg bg-coral text-white text-xs font-semibold hover:opacity-90 transition">Reset</button>
+            <button id="resetStep1Btn" onclick="showResetConfirm()" class="shrink-0 min-h-[44px] px-4 py-2 rounded-xl bg-coral text-white text-xs font-semibold hover:opacity-90 transition">Reset</button>
           </div>
-          <div id="resetConfirmBox" class="hidden mt-3 pt-3 border-t border-coral-border flex items-center justify-between gap-2">
+          <div id="resetConfirmBox" class="hidden mt-3 pt-3 border-t border-coral-border flex flex-wrap items-center justify-between gap-2">
             <span class="text-xs font-medium text-coral">Are you sure? This cannot be undone.</span>
-            <div class="flex items-center gap-1.5">
-              <button onclick="hideResetConfirm()" class="px-2.5 py-1 rounded-lg bg-card border border-line text-xs font-medium text-ink">Cancel</button>
-              <button onclick="confirmResetAll()" class="px-2.5 py-1 rounded-lg bg-coral text-white text-xs font-semibold">Yes, Clear All</button>
+            <div class="flex items-center gap-2">
+              <button onclick="hideResetConfirm()" class="min-h-[44px] px-3.5 py-2 rounded-xl bg-card border border-line text-xs font-medium text-ink">Cancel</button>
+              <button onclick="confirmResetAll()" class="min-h-[44px] px-3.5 py-2 rounded-xl bg-coral text-white text-xs font-semibold">Yes, Clear All</button>
             </div>
           </div>
         </div>
@@ -284,10 +357,10 @@
   </div>
 
   <!-- Toast Container -->
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden">
+  <div id="toast" class="safe-toast fixed left-1/2 -translate-x-1/2 z-50 hidden max-w-[calc(100vw-2rem)]">
     <div class="toast-anim px-4 py-2.5 rounded-xl bg-ink text-card text-sm font-medium shadow-lg flex items-center gap-2 border border-white/10">
-      <svg class="w-4 h-4 text-[#8FD19E]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-      <span id="toastText">Saved!</span>
+      <svg class="w-4 h-4 text-[#8FD19E] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      <span id="toastText" class="truncate">Saved!</span>
     </div>
   </div>
 
@@ -534,10 +607,40 @@
       modalContext: null
     };
 
+    function validateAndNormalizeRecords(rawList) {
+      if (!Array.isArray(rawList)) return null;
+      const validStatuses = new Set(['present', 'absent', 'cancelled']);
+      const validCourseIds = new Set(COURSES.map(c => c.id));
+      const validTeacherIds = new Set(getAllTeachers().map(t => t.id));
+      const cleaned = [];
+      for (let i = 0; i < rawList.length; i++) {
+        const r = rawList[i];
+        if (!r || typeof r !== 'object') continue;
+        if (!validCourseIds.has(String(r.courseId))) continue;
+        if (!validTeacherIds.has(String(r.teacherId))) continue;
+        if (!validStatuses.has(String(r.status))) continue;
+        if (typeof r.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(r.date)) continue;
+        cleaned.push({
+          id: typeof r.id === 'string' && r.id.trim() ? r.id : `rec_${Date.now()}_${i}`,
+          date: r.date,
+          courseId: String(r.courseId),
+          teacherId: String(r.teacherId),
+          status: String(r.status),
+          slotId: r.slotId ? String(r.slotId) : null,
+          slotLabel: typeof r.slotLabel === 'string' && r.slotLabel.trim() ? r.slotLabel : 'Extra / Unscheduled Session',
+          note: typeof r.note === 'string' ? r.note : '',
+          updatedAt: typeof r.updatedAt === 'number' && Number.isFinite(r.updatedAt) ? r.updatedAt : Date.now()
+        });
+      }
+      return cleaned;
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        state.records = raw ? JSON.parse(raw) : [];
+        const parsed = raw ? JSON.parse(raw) : [];
+        const normalized = validateAndNormalizeRecords(parsed);
+        state.records = normalized || [];
         state.isDemo = localStorage.getItem(DEMO_KEY) === 'true';
       } catch (e) {
         state.records = [];
@@ -552,6 +655,7 @@
         localStorage.setItem(DEMO_KEY, state.isDemo ? 'true' : 'false');
       } catch (e) {
         console.error('Failed to save to localStorage', e);
+        showToast('Could not save locally — storage may be full');
       }
       updateDemoBanner();
     }
@@ -702,7 +806,7 @@
     // =========================================================================
     function switchTab(tab) {
       state.activeTab = tab;
-      document.querySelectorAll('.tab-btn').forEach(btn => {
+      document.querySelectorAll('.tab-btn, .mobile-tab-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === tab);
       });
       render();
@@ -738,9 +842,13 @@
       const wAbsent = weekRecs.filter(r => r.status === 'absent').length;
       const wCancelled = weekRecs.filter(r => r.status === 'cancelled').length;
 
-      // Determine Today's / Selected Day's classes
+      // Determine Today's / Selected Day's classes and date
       const dayRoutine = ROUTINE_DAYS.find(d => d.dayIndex === selectedDayIdx);
       const isWeekend = selectedDayIdx === 5 || selectedDayIdx === 6;
+      const selectedDate = selectedDayIdx === actualDayIdx
+        ? today
+        : new Date(weekSun.getFullYear(), weekSun.getMonth(), weekSun.getDate() + selectedDayIdx);
+      const selectedDateISO = formatDateISO(selectedDate);
 
       // Compute Upcoming Classes (next academic day if today is Thu/Fri/Sat or after classes)
       let upcomingDay = ROUTINE_DAYS.find(d => d.dayIndex > actualDayIdx && !d.freeDay);
@@ -748,18 +856,18 @@
 
       const emptyBanner = state.records.length === 0 ? `
         <div class="stationery-card p-5 mb-6 bg-gradient-to-r from-[#FFFDF8] to-[#FAF0EA]/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="flex items-start gap-3.5">
+          <div class="flex items-start gap-3.5 min-w-0">
             <div class="w-10 h-10 rounded-xl bg-terracotta/15 text-terracotta flex items-center justify-center shrink-0 mt-0.5">
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
             </div>
-            <div>
+            <div class="min-w-0">
               <h3 class="font-serif text-base font-semibold text-ink">Welcome to your 4.1H Attendance Planner</h3>
-              <p class="text-sm text-muted mt-0.5">Your ledger is fresh and ready. Click any class below to record attendance, or load sample data to preview charts and averages.</p>
+              <p class="text-sm text-muted mt-0.5">Your ledger is fresh and ready. Tap any class below to record attendance, or load sample data to preview charts and averages.</p>
             </div>
           </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <button onclick="loadSampleData()" class="px-3.5 py-2 rounded-xl bg-card border border-line text-xs font-semibold text-ink hover:border-terracotta transition">Load Sample Data</button>
-            <button onclick="openAttendanceModal()" class="px-3.5 py-2 rounded-xl bg-ink text-card text-xs font-semibold hover:bg-[#3F3B35] transition">+ Mark First Class</button>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button onclick="loadSampleData()" class="min-h-[44px] px-4 py-2 rounded-xl bg-card border border-line text-xs font-semibold text-ink hover:border-terracotta transition">Load Sample Data</button>
+            <button onclick="openAttendanceModal()" class="min-h-[44px] px-4 py-2 rounded-xl bg-ink text-card text-xs font-semibold hover:bg-[#3F3B35] transition">+ Mark First Class</button>
           </div>
         </div>
       ` : '';
@@ -807,12 +915,12 @@
                   <h2 class="font-serif text-lg font-semibold text-ink">
                     ${selectedDayIdx === actualDayIdx ? "Today's Classes" : `${dayRoutine ? dayRoutine.name : 'Weekend'}'s Schedule`}
                   </h2>
-                  <p class="text-xs text-muted">${today.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}</p>
+                  <p class="text-xs text-muted">${selectedDate.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}</p>
                 </div>
-                <!-- Quick Day Switcher -->
-                <div class="flex items-center gap-1 bg-paper p-1 rounded-xl border border-line overflow-x-auto">
+                <!-- Quick Day Switcher (>=44px touch targets) -->
+                <div class="grid grid-cols-5 sm:flex items-center gap-1 bg-paper p-1 rounded-xl border border-line">
                   ${ROUTINE_DAYS.map(d => `
-                    <button onclick="setDashboardDay(${d.dayIndex})" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition ${selectedDayIdx === d.dayIndex ? 'bg-card text-ink shadow-sm border border-line' : 'text-muted hover:text-ink'}">
+                    <button onclick="setDashboardDay(${d.dayIndex})" class="min-h-[44px] sm:min-h-[38px] px-2.5 py-1.5 rounded-lg text-xs font-semibold transition ${selectedDayIdx === d.dayIndex ? 'bg-card text-ink shadow-sm border border-line' : 'text-muted hover:text-ink'}">
                       ${d.short}
                     </button>
                   `).join('')}
@@ -837,12 +945,12 @@
                     if (slot.infoOnly) {
                       return `
                         <div class="dashed-slot px-3.5 py-2.5 flex items-center justify-between gap-3 opacity-80">
-                          <div>
-                            <div class="flex items-center gap-2 text-xs text-muted font-medium">
+                          <div class="min-w-0">
+                            <div class="flex items-center gap-1.5 flex-wrap text-xs text-muted font-medium">
                               <span>${slot.period}</span><span>·</span><span>${slot.time}</span><span>·</span><span>${slot.room}</span>
                             </div>
-                            <p class="text-sm font-medium text-ink/80 mt-0.5">${slot.title}</p>
-                            <p class="text-xs text-muted italic">${slot.subtitle}</p>
+                            <p class="text-sm font-medium text-ink/80 mt-0.5 break-words">${slot.title}</p>
+                            <p class="text-xs text-muted italic break-words">${slot.subtitle}</p>
                           </div>
                           <span class="text-[11px] px-2 py-0.5 rounded-full bg-slatewarm-soft text-slatewarm border border-slatewarm-border shrink-0">Info Only</span>
                         </div>
@@ -850,10 +958,10 @@
                     }
                     const course = getCourseById(slot.courseId);
                     const teacher = getTeacherById(slot.teacherId);
-                    const existing = state.records.find(r => r.date === todayISO && r.slotId === slot.id && r.teacherId === slot.teacherId);
+                    const existing = state.records.find(r => r.date === selectedDateISO && r.slotId === slot.id && r.teacherId === slot.teacherId);
                     return `
-                      <button onclick="openAttendanceModal({ courseId: '${slot.courseId}', date: '${todayISO}', slotId: '${slot.id}', scheduledTeacherId: '${slot.teacherId}' })"
-                        class="w-full text-left p-3.5 rounded-2xl bg-paper/60 hover:bg-paper border border-line hover:border-[#C9BBA4] transition flex items-center justify-between gap-3 group">
+                      <button onclick="openAttendanceModal({ courseId: '${slot.courseId}', date: '${selectedDateISO}', slotId: '${slot.id}', scheduledTeacherId: '${slot.teacherId}' })"
+                        class="w-full min-h-[60px] text-left p-3.5 rounded-2xl bg-paper/60 hover:bg-paper border border-line hover:border-[#C9BBA4] transition flex items-center justify-between gap-3 group">
                         <div class="flex items-start gap-3 min-w-0">
                           <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border" style="background:${course.softBg}; border-color:${course.borderHex}; color:${course.accentHex}">
                             ${getCourseIcon(course.id, 'w-5 h-5')}
@@ -862,7 +970,7 @@
                             <div class="flex items-center gap-1.5 flex-wrap text-xs text-muted">
                               <span class="font-semibold text-ink">${slot.period}</span>
                               <span>·</span><span>${slot.time}</span>
-                              <span>·</span><span class="px-1.5 py-0.2 bg-card rounded border border-line text-[11px]">${slot.room}</span>
+                              <span>·</span><span class="px-1.5 py-0.5 bg-card rounded border border-line text-[11px]">${slot.room}</span>
                             </div>
                             <p class="font-serif text-sm font-semibold text-ink truncate mt-0.5">${course.code}: ${course.name}</p>
                             <p class="text-xs text-muted truncate">${teacher.name} (${teacher.short})</p>
@@ -948,8 +1056,8 @@
                 </div>
               </div>
               <div class="flex flex-wrap gap-2 pt-2 border-t border-line/80">
-                <button onclick="openAttendanceModal()" class="flex-1 px-3 py-2 rounded-xl bg-ink text-card text-xs font-semibold hover:bg-[#3F3B35] transition text-center">+ Log Any Attendance</button>
-                <button onclick="openDataModal()" class="px-3 py-2 rounded-xl bg-paper border border-line text-xs font-semibold text-ink hover:bg-white transition">Backup / Demo</button>
+                <button onclick="openAttendanceModal()" class="flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-ink text-card text-xs font-semibold hover:bg-[#3F3B35] transition text-center">+ Log Any Attendance</button>
+                <button onclick="openDataModal()" class="min-h-[44px] px-3.5 py-2 rounded-xl bg-paper border border-line text-xs font-semibold text-ink hover:bg-white transition">Backup / Demo</button>
               </div>
             </section>
 
@@ -1020,7 +1128,7 @@
             <h2 class="font-serif text-2xl font-semibold text-ink">My Courses (4.1H)</h2>
             <p class="text-sm text-muted mt-0.5">Independent attendance tracking for both teachers of every course</p>
           </div>
-          <button onclick="openAttendanceModal()" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-ink text-card text-sm font-medium hover:bg-[#3F3B35] transition">+ Mark Attendance</button>
+          <button onclick="openAttendanceModal()" class="self-start sm:self-auto min-h-[44px] px-4 py-2 rounded-xl bg-ink text-card text-sm font-medium hover:bg-[#3F3B35] transition">+ Mark Attendance</button>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
@@ -1081,8 +1189,8 @@
 
                 <!-- Card Actions -->
                 <div class="flex items-center gap-2.5 pt-3 border-t border-line/80">
-                  <button onclick="openAttendanceModal({ courseId: '${c.id}' })" class="flex-1 px-3.5 py-2 rounded-xl bg-ink text-card text-xs font-semibold hover:bg-[#3F3B35] transition">Mark Attendance</button>
-                  <button onclick="jumpToCourseHistory('${c.id}')" class="px-3.5 py-2 rounded-xl bg-paper border border-line text-xs font-semibold text-ink hover:bg-white transition">View History</button>
+                  <button onclick="openAttendanceModal({ courseId: '${c.id}' })" class="flex-1 min-h-[44px] px-3.5 py-2 rounded-xl bg-ink text-card text-xs font-semibold hover:bg-[#3F3B35] transition">Mark Attendance</button>
+                  <button onclick="jumpToCourseHistory('${c.id}')" class="min-h-[44px] px-3.5 py-2 rounded-xl bg-paper border border-line text-xs font-semibold text-ink hover:bg-white transition">View History</button>
                 </div>
               </article>
             `;
@@ -1125,14 +1233,14 @@
           </div>
 
           <!-- Week Selector -->
-          <div class="inline-flex items-center gap-1.5 bg-card border border-line rounded-xl p-1.5 shadow-paper self-start md:self-auto">
-            <button onclick="shiftRoutineWeek(-1)" class="p-1.5 rounded-lg hover:bg-paper text-muted hover:text-ink transition" title="Previous Week">
+          <div class="inline-flex items-center gap-1 bg-card border border-line rounded-xl p-1 shadow-paper self-start md:self-auto">
+            <button onclick="shiftRoutineWeek(-1)" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg hover:bg-paper text-muted hover:text-ink transition" title="Previous Week" aria-label="Previous Week">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
             </button>
-            <button onclick="resetRoutineWeek()" class="px-3 py-1 rounded-lg text-xs font-semibold text-ink hover:bg-paper transition">
+            <button onclick="resetRoutineWeek()" class="min-h-[44px] px-3 py-1 rounded-lg text-xs font-semibold text-ink hover:bg-paper transition">
               ${state.routineWeekOffset === 0 ? 'This Week · ' : ''}${formatShortDate(weekSun)} – ${formatShortDate(weekThu)}
             </button>
-            <button onclick="shiftRoutineWeek(1)" class="p-1.5 rounded-lg hover:bg-paper text-muted hover:text-ink transition" title="Next Week">
+            <button onclick="shiftRoutineWeek(1)" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg hover:bg-paper text-muted hover:text-ink transition" title="Next Week" aria-label="Next Week">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
             </button>
           </div>
@@ -1241,7 +1349,7 @@
       });
 
       // Filter records
-      let filtered = [...state.records].sort((a, b) => (b.date.localeCompare(a.date) || b.updatedAt - a.updatedAt));
+      let filtered = [...state.records].sort((a, b) => (b.date.localeCompare(a.date) || (b.updatedAt || 0) - (a.updatedAt || 0)));
       if (state.historyDateFilter) filtered = filtered.filter(r => r.date === state.historyDateFilter);
       if (state.historyCourseFilter !== 'all') filtered = filtered.filter(r => r.courseId === state.historyCourseFilter);
       if (state.historyTeacherFilter !== 'all') filtered = filtered.filter(r => r.teacherId === state.historyTeacherFilter);
@@ -1251,8 +1359,8 @@
         filtered = filtered.filter(r => {
           const c = getCourseById(r.courseId);
           const t = getTeacherById(r.teacherId);
-          return (c.name.toLowerCase().includes(q) || c.code.toLowerCase().includes(q) ||
-                  t.name.toLowerCase().includes(q) || t.short.toLowerCase().includes(q) ||
+          return ((c && (c.name.toLowerCase().includes(q) || c.code.toLowerCase().includes(q))) ||
+                  (t && (t.name.toLowerCase().includes(q) || t.short.toLowerCase().includes(q))) ||
                   (r.note && r.note.toLowerCase().includes(q)) || (r.slotLabel && r.slotLabel.toLowerCase().includes(q)));
         });
       }
@@ -1265,19 +1373,19 @@
             <h2 class="font-serif text-2xl font-semibold text-ink">Attendance History</h2>
             <p class="text-sm text-muted mt-0.5">Browse by calendar date, filter by course or teacher, and edit any entry</p>
           </div>
-          <button onclick="openAttendanceModal()" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-ink text-card text-sm font-medium hover:bg-[#3F3B35] transition">+ Add Past Record</button>
+          <button onclick="openAttendanceModal()" class="self-start sm:self-auto min-h-[44px] px-4 py-2 rounded-xl bg-ink text-card text-sm font-medium hover:bg-[#3F3B35] transition">+ Add Past Record</button>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <!-- Calendar Card (4 cols) -->
-          <section class="lg:col-span-4 stationery-card p-5 self-start">
+          <section class="lg:col-span-4 stationery-card p-4 sm:p-5 self-start">
             <div class="flex items-center justify-between mb-4">
               <h3 class="font-serif text-base font-semibold text-ink">${monthName}</h3>
               <div class="flex items-center gap-1">
-                <button onclick="shiftHistoryMonth(-1)" class="p-1.5 rounded-lg hover:bg-paper text-muted hover:text-ink transition">
+                <button onclick="shiftHistoryMonth(-1)" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl hover:bg-paper text-muted hover:text-ink transition" aria-label="Previous Month">
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
                 </button>
-                <button onclick="shiftHistoryMonth(1)" class="p-1.5 rounded-lg hover:bg-paper text-muted hover:text-ink transition">
+                <button onclick="shiftHistoryMonth(1)" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl hover:bg-paper text-muted hover:text-ink transition" aria-label="Next Month">
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
                 </button>
               </div>
@@ -1297,7 +1405,7 @@
                 const isToday = iso === formatDateISO(new Date());
                 return `
                   <button onclick="toggleHistoryDate('${iso}')"
-                    class="h-10 rounded-xl flex flex-col items-center justify-center text-xs font-medium transition border
+                    class="min-h-[44px] rounded-xl flex flex-col items-center justify-center text-xs font-medium transition border
                     ${isSelected ? 'bg-ink text-card border-ink' : isToday ? 'bg-terracotta/15 text-ink border-terracotta/40' : 'bg-paper/40 hover:bg-paper text-ink border-transparent'}">
                     <span>${dayNum}</span>
                     <div class="flex items-center gap-0.5 mt-0.5 h-1.5">
@@ -1313,10 +1421,10 @@
             ${state.historyDateFilter ? `
               <div class="mt-4 pt-3 border-t border-line flex items-center justify-between text-xs">
                 <span class="text-muted">Filtered: <strong class="text-ink">${formatReadableDate(state.historyDateFilter)}</strong></span>
-                <button onclick="toggleHistoryDate(null)" class="text-terracotta font-semibold hover:underline">Clear Date</button>
+                <button onclick="toggleHistoryDate(null)" class="min-h-[44px] px-2 text-terracotta font-semibold hover:underline">Clear Date</button>
               </div>
             ` : `
-              <p class="mt-4 pt-3 border-t border-line text-[11px] text-muted text-center">Click any date to filter records for that day</p>
+              <p class="mt-4 pt-3 border-t border-line text-[11px] text-muted text-center">Tap any date to filter records for that day</p>
             `}
           </section>
 
@@ -1324,17 +1432,17 @@
           <section class="lg:col-span-8 space-y-4">
             <!-- Filter Toolbar -->
             <div class="stationery-card p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-              <input type="text" value="${state.historySearch}" oninput="updateHistoryFilter('historySearch', this.value)"
-                placeholder="Search course, teacher, note..." class="px-3 py-2 rounded-xl bg-paper border border-line text-xs text-ink focus:outline-none focus:border-terracotta" />
-              <select onchange="updateHistoryFilter('historyCourseFilter', this.value)" class="px-3 py-2 rounded-xl bg-paper border border-line text-xs text-ink focus:outline-none focus:border-terracotta">
+              <input type="text" value="${escapeHTML(state.historySearch)}" oninput="updateHistoryFilter('historySearch', this.value)"
+                placeholder="Search course, teacher, note..." class="min-h-[44px] px-3 py-2 rounded-xl bg-paper border border-line text-xs text-ink focus:outline-none focus:border-terracotta" />
+              <select onchange="updateHistoryFilter('historyCourseFilter', this.value)" class="min-h-[44px] px-3 py-2 rounded-xl bg-paper border border-line text-xs text-ink focus:outline-none focus:border-terracotta">
                 <option value="all" ${state.historyCourseFilter === 'all' ? 'selected' : ''}>All Courses</option>
                 ${COURSES.map(c => `<option value="${c.id}" ${state.historyCourseFilter === c.id ? 'selected' : ''}>${c.code}</option>`).join('')}
               </select>
-              <select onchange="updateHistoryFilter('historyTeacherFilter', this.value)" class="px-3 py-2 rounded-xl bg-paper border border-line text-xs text-ink focus:outline-none focus:border-terracotta">
+              <select onchange="updateHistoryFilter('historyTeacherFilter', this.value)" class="min-h-[44px] px-3 py-2 rounded-xl bg-paper border border-line text-xs text-ink focus:outline-none focus:border-terracotta">
                 <option value="all" ${state.historyTeacherFilter === 'all' ? 'selected' : ''}>All Teachers</option>
                 ${teachers.map(t => `<option value="${t.id}" ${state.historyTeacherFilter === t.id ? 'selected' : ''}>${t.short} — ${t.name}</option>`).join('')}
               </select>
-              <select onchange="updateHistoryFilter('historyStatusFilter', this.value)" class="px-3 py-2 rounded-xl bg-paper border border-line text-xs text-ink focus:outline-none focus:border-terracotta">
+              <select onchange="updateHistoryFilter('historyStatusFilter', this.value)" class="min-h-[44px] px-3 py-2 rounded-xl bg-paper border border-line text-xs text-ink focus:outline-none focus:border-terracotta">
                 <option value="all" ${state.historyStatusFilter === 'all' ? 'selected' : ''}>All Statuses</option>
                 <option value="present" ${state.historyStatusFilter === 'present' ? 'selected' : ''}>Present</option>
                 <option value="absent" ${state.historyStatusFilter === 'absent' ? 'selected' : ''}>Absent</option>
@@ -1354,6 +1462,7 @@
                   ${filtered.map(rec => {
                     const c = getCourseById(rec.courseId);
                     const t = getTeacherById(rec.teacherId);
+                    if (!c || !t) return '';
                     return `
                       <div class="py-3.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div class="flex items-start gap-3 min-w-0">
@@ -1363,16 +1472,16 @@
                           <div class="min-w-0">
                             <div class="flex items-center gap-2 flex-wrap">
                               <span class="text-xs font-semibold text-ink">${formatReadableDate(rec.date)}</span>
-                              <span class="text-[11px] text-muted">· ${rec.slotLabel || 'Extra / Manual Session'}</span>
+                              <span class="text-[11px] text-muted">· ${escapeHTML(rec.slotLabel || 'Extra / Manual Session')}</span>
                             </div>
-                            <p class="font-serif text-sm font-semibold text-ink mt-0.5">${c.code}: ${c.name}</p>
-                            <p class="text-xs text-muted">${t.name} (${t.short})${rec.note ? ` · <span class="italic text-ink/80">"${escapeHTML(rec.note)}"</span>` : ''}</p>
+                            <p class="font-serif text-sm font-semibold text-ink mt-0.5 break-words">${c.code}: ${c.name}</p>
+                            <p class="text-xs text-muted break-words">${t.name} (${t.short})${rec.note ? ` · <span class="italic text-ink/80">"${escapeHTML(rec.note)}"</span>` : ''}</p>
                           </div>
                         </div>
                         <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
                           ${getStatusBadgeHTML(rec.status)}
-                          <button onclick="editRecord('${rec.id}')" class="px-2.5 py-1 rounded-lg bg-paper border border-line text-xs font-medium text-ink hover:bg-white transition">Edit</button>
-                          <button onclick="deleteRecord('${rec.id}')" class="px-2.5 py-1 rounded-lg bg-coral-soft/70 border border-coral-border text-xs font-medium text-coral hover:bg-coral-soft transition">Delete</button>
+                          <button onclick="editRecord('${rec.id}')" class="min-h-[44px] px-3.5 py-2 rounded-xl bg-paper border border-line text-xs font-medium text-ink hover:bg-white transition">Edit</button>
+                          <button onclick="deleteRecord('${rec.id}')" class="min-h-[44px] px-3.5 py-2 rounded-xl bg-coral-soft/70 border border-coral-border text-xs font-medium text-coral hover:bg-coral-soft transition">Delete</button>
                         </div>
                       </div>
                     `;
@@ -1432,9 +1541,9 @@
             ${getFreeDayIllustration()}
             <h2 class="font-serif text-xl font-semibold text-ink mt-4">No Attendance Statistics Yet</h2>
             <p class="text-sm text-muted mt-1.5">Once you record classes, this page will display course comparison charts, teacher breakdowns, status proportions, and weekly trends.</p>
-            <div class="mt-5 flex items-center justify-center gap-2.5">
-              <button onclick="openAttendanceModal()" class="px-4 py-2 rounded-xl bg-ink text-card text-xs font-semibold">Log First Class</button>
-              <button onclick="loadSampleData()" class="px-4 py-2 rounded-xl bg-paper border border-line text-xs font-semibold text-ink">Load Sample Data</button>
+            <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+              <button onclick="openAttendanceModal()" class="min-h-[44px] px-4 py-2 rounded-xl bg-ink text-card text-xs font-semibold">Log First Class</button>
+              <button onclick="loadSampleData()" class="min-h-[44px] px-4 py-2 rounded-xl bg-paper border border-line text-xs font-semibold text-ink">Load Sample Data</button>
             </div>
           </div>
         `;
@@ -1617,6 +1726,7 @@
         slotId,
         slotLabel,
         scheduledTeacherId,
+        editingRecordId: opts.editingRecordId || null,
         lockedCourse: Boolean(opts.slotId),
         teacherDrafts: {}
       };
@@ -1634,12 +1744,18 @@
       const course = getCourseById(ctx.courseId);
       ctx.teacherDrafts = {};
       course.teachers.forEach(t => {
-        const existing = state.records.find(r =>
-          r.date === ctx.date &&
-          r.courseId === ctx.courseId &&
-          r.teacherId === t.id &&
-          (r.slotId || null) === (ctx.slotId || null)
-        );
+        let existing = null;
+        if (ctx.editingRecordId) {
+          existing = state.records.find(r => r.id === ctx.editingRecordId && r.teacherId === t.id && r.courseId === ctx.courseId && r.date === ctx.date) || null;
+        }
+        if (!existing) {
+          existing = state.records.find(r =>
+            r.date === ctx.date &&
+            r.courseId === ctx.courseId &&
+            r.teacherId === t.id &&
+            (r.slotId || null) === (ctx.slotId || null)
+          ) || null;
+        }
         ctx.teacherDrafts[t.id] = {
           status: existing ? existing.status : null,
           note: existing ? (existing.note || '') : '',
@@ -1661,14 +1777,14 @@
           <div>
             <label class="block text-xs font-semibold text-muted mb-1">Course</label>
             <select ${ctx.lockedCourse ? 'disabled' : ''} onchange="onModalCourseChange(this.value)"
-              class="w-full px-3 py-2 rounded-xl bg-paper border border-line text-sm text-ink disabled:opacity-75">
+              class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-paper border border-line text-sm text-ink disabled:opacity-75">
               ${COURSES.map(c => `<option value="${c.id}" ${c.id === ctx.courseId ? 'selected' : ''}>${c.code}: ${c.name}</option>`).join('')}
             </select>
           </div>
           <div>
             <label class="block text-xs font-semibold text-muted mb-1">Date</label>
             <input type="date" value="${ctx.date}" onchange="onModalDateChange(this.value)"
-              class="w-full px-3 py-2 rounded-xl bg-paper border border-line text-sm text-ink" />
+              class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-paper border border-line text-sm text-ink" />
           </div>
         </div>
 
@@ -1680,30 +1796,30 @@
             return `
               <div class="p-4 rounded-2xl border-[1.5px] transition ${isScheduled ? 'bg-[#FFFDF8] border-terracotta/50 shadow-sm' : 'bg-paper/60 border-line'}">
                 <div class="flex items-start justify-between gap-2 mb-3">
-                  <div>
+                  <div class="min-w-0">
                     <div class="flex items-center gap-2 flex-wrap">
                       <span class="text-[11px] uppercase tracking-wider font-bold text-muted">Teacher ${idx + 1}</span>
                       ${isScheduled ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-terracotta/15 text-terracotta">Scheduled for this slot</span>` : ''}
                     </div>
-                    <p class="font-serif text-base font-semibold text-ink mt-0.5">${t.name} <span class="text-muted font-sans text-xs">(${t.short})</span></p>
+                    <p class="font-serif text-base font-semibold text-ink mt-0.5 break-words">${t.name} <span class="text-muted font-sans text-xs">(${t.short})</span></p>
                   </div>
-                  ${draft.status ? `<button onclick="setModalTeacherStatus('${t.id}', null)" class="text-[11px] text-muted hover:text-ink underline">Clear</button>` : `<span class="text-[11px] text-muted">Not marked</span>`}
+                  ${draft.status ? `<button onclick="setModalTeacherStatus('${t.id}', null)" class="min-h-[44px] px-2 text-xs text-muted hover:text-ink underline shrink-0">Clear</button>` : `<span class="text-[11px] text-muted shrink-0">Not marked</span>`}
                 </div>
 
-                <!-- 3 Tactile Status Buttons -->
+                <!-- 3 Tactile Status Buttons (>=44px touch targets) -->
                 <div class="grid grid-cols-3 gap-2">
                   <button type="button" onclick="setModalTeacherStatus('${t.id}', 'present')"
-                    class="py-2.5 px-2 rounded-xl text-xs font-semibold border transition flex items-center justify-center gap-1.5
+                    class="min-h-[44px] py-2.5 px-2 rounded-xl text-xs font-semibold border transition flex items-center justify-center gap-1.5
                     ${draft.status === 'present' ? 'bg-sage text-white border-sage shadow-sm' : 'bg-card text-sage border-sage-border hover:bg-sage-soft'}">
                     Present
                   </button>
                   <button type="button" onclick="setModalTeacherStatus('${t.id}', 'absent')"
-                    class="py-2.5 px-2 rounded-xl text-xs font-semibold border transition flex items-center justify-center gap-1.5
+                    class="min-h-[44px] py-2.5 px-2 rounded-xl text-xs font-semibold border transition flex items-center justify-center gap-1.5
                     ${draft.status === 'absent' ? 'bg-coral text-white border-coral shadow-sm' : 'bg-card text-coral border-coral-border hover:bg-coral-soft'}">
                     Absent
                   </button>
                   <button type="button" onclick="setModalTeacherStatus('${t.id}', 'cancelled')"
-                    class="py-2.5 px-2 rounded-xl text-xs font-semibold border transition flex items-center justify-center gap-1.5
+                    class="min-h-[44px] py-2.5 px-2 rounded-xl text-xs font-semibold border transition flex items-center justify-center gap-1.5
                     ${draft.status === 'cancelled' ? 'bg-slatewarm text-white border-slatewarm shadow-sm' : 'bg-card text-slatewarm border-slatewarm-border hover:bg-slatewarm-soft'}">
                     Cancelled
                   </button>
@@ -1712,7 +1828,7 @@
                 <!-- Optional Note -->
                 <input type="text" value="${escapeHTML(draft.note)}" oninput="setModalTeacherNote('${t.id}', this.value)"
                   placeholder="Optional note (e.g., Chapter 4, quiz, makeup class)..."
-                  class="mt-2.5 w-full px-3 py-1.5 rounded-xl bg-card border border-line text-xs text-ink focus:outline-none focus:border-terracotta" />
+                  class="mt-2.5 w-full min-h-[44px] px-3 py-2 rounded-xl bg-card border border-line text-xs text-ink focus:outline-none focus:border-terracotta" />
               </div>
             `;
           }).join('')}
@@ -1908,20 +2024,89 @@
       showToast('Sample demo data loaded!');
     }
 
-    function exportData() {
+    function buildBackupPayloadString() {
       const payload = {
         app: 'RU English 4.1H Attendance Tracker',
+        version: 1,
         exportedAt: new Date().toISOString(),
         records: state.records
       };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `RU_English_41H_Attendance_${formatDateISO(new Date())}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('Backup exported as JSON');
+      return JSON.stringify(payload, null, 2);
+    }
+
+    function applyImportedJSON(rawText) {
+      const parsed = JSON.parse(rawText);
+      const rawRecords = Array.isArray(parsed) ? parsed : parsed && parsed.records;
+      const normalized = validateAndNormalizeRecords(rawRecords);
+      if (!normalized) throw new Error('Invalid format');
+      state.records = normalized;
+      state.isDemo = false;
+      saveState();
+      closeDataModal();
+      render();
+      showToast(`Restored ${normalized.length} record${normalized.length === 1 ? '' : 's'}!`);
+    }
+
+    function exportData() {
+      const jsonStr = buildBackupPayloadString();
+      const textarea = document.getElementById('backupJsonTextarea');
+      if (textarea) textarea.value = jsonStr;
+      try {
+        const blob = new Blob([jsonStr], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `RU_English_41H_Attendance_${formatDateISO(new Date())}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Backup exported as JSON (also shown below)');
+      } catch (err) {
+        showToast('File download unavailable — use Copy Backup JSON below');
+      }
+    }
+
+    async function copyBackupJSON() {
+      const jsonStr = buildBackupPayloadString();
+      const textarea = document.getElementById('backupJsonTextarea');
+      if (textarea) textarea.value = jsonStr;
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(jsonStr);
+          showToast('Backup JSON copied to clipboard!');
+          return;
+        }
+      } catch (e) {
+        // Fall through to execCommand fallback for Android WebView
+      }
+
+      if (textarea) {
+        textarea.focus();
+        textarea.select();
+        textarea.setSelectionRange(0, textarea.value.length);
+        try {
+          const ok = document.execCommand('copy');
+          showToast(ok ? 'Backup JSON copied to clipboard!' : 'JSON ready in box — select & copy manually');
+        } catch (e) {
+          showToast('JSON ready in box — select & copy manually');
+        }
+      }
+    }
+
+    function restoreBackupJSON() {
+      const textarea = document.getElementById('backupJsonTextarea');
+      const raw = textarea ? textarea.value.trim() : '';
+      if (!raw) {
+        showToast('Paste your backup JSON into the box first');
+        return;
+      }
+      try {
+        applyImportedJSON(raw);
+      } catch (err) {
+        showToast('Invalid JSON backup format');
+      }
     }
 
     function importData(event) {
@@ -1930,15 +2115,7 @@
       const reader = new FileReader();
       reader.onload = e => {
         try {
-          const parsed = JSON.parse(e.target.result);
-          const imported = Array.isArray(parsed) ? parsed : parsed.records;
-          if (!Array.isArray(imported)) throw new Error('Invalid format');
-          state.records = imported;
-          state.isDemo = false;
-          saveState();
-          closeDataModal();
-          render();
-          showToast(`Imported ${imported.length} records!`);
+          applyImportedJSON(e.target.result);
         } catch (err) {
           showToast('Invalid backup file format');
         }

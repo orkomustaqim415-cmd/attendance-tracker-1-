@@ -3,7 +3,17 @@ node_modules/
 .pnp
 .pnp.js
 
-# Build outputs
+# Android / Capacitor build artifacts
+android/app/build/
+android/build/
+android/.gradle/
+android/local.properties
+android/.idea/
+*.apk
+*.aab
+*.iml
+
+# Web build outputs
 dist/
 build/
 out/
